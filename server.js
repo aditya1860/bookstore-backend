@@ -1,7 +1,6 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-require("dotenv").config();
 
 const authRoutes = require("./routes/authRoutes");
 const bookRoutes = require("./routes/bookRoutes");
@@ -13,11 +12,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 🔍 DEBUG: check what each route actually is
-console.log("authRoutes:", typeof authRoutes);
-console.log("bookRoutes:", typeof bookRoutes);
-console.log("orderRoutes:", typeof orderRoutes);
-
 // Test route
 app.get("/", (req, res) => {
   res.send("Bookstore API running...");
@@ -28,15 +22,21 @@ app.use("/api", authRoutes);
 app.use("/api/books", bookRoutes);
 app.use("/api/orders", orderRoutes);
 
-// MongoDB connection
+const PORT = process.env.PORT || 5000;
+
+// 🔥 CRITICAL FIX: MongoDB timeout + fast failure
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connect(process.env.MONGO_URI, {
+    serverSelectionTimeoutMS: 10000, // ⏱️ 10 seconds max
+  })
   .then(() => {
     console.log("MongoDB connected");
-    app.listen(5000, () => {
-      console.log("Server running on port 5000");
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
     });
   })
   .catch((err) => {
-    console.error("MongoDB connection error:", err);
+    console.error("MongoDB connection failed:", err.message);
+    process.exit(1); // ⛔ stop render retry loop
   });
