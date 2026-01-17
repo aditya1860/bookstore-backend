@@ -1,17 +1,28 @@
-const express = require("express");
-const router = express.Router();
-
-const {
+import express from "express";
+import {
   placeOrder,
   myOrders,
-} = require("../controllers/orderController");
+  getAllOrders,
+  updateOrderStatus
+} from "../controllers/orderController.js";
+import { protect, adminOnly } from "../middleware/authMiddleware.js";
 
-const { protect } = require("../middleware/authMiddleware");
+const router = express.Router();
 
-// Place new order (logged-in user)
+// ================= USER ROUTES =================
+
+// Place new order
 router.post("/", protect, placeOrder);
 
 // Get logged-in user's orders
 router.get("/my", protect, myOrders);
 
-module.exports = router;
+// ================= ADMIN ROUTES =================
+
+// Get all orders
+router.get("/", protect, adminOnly, getAllOrders);
+
+// Update order status
+router.put("/:id", protect, adminOnly, updateOrderStatus);
+
+export default router;

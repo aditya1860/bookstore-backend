@@ -1,34 +1,35 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const bookSchema = new mongoose.Schema(
   {
     title: {
       type: String,
-      required: true,
+      required: true
     },
     author: {
       type: String,
-      required: true,
+      required: true
     },
     price: {
       type: Number,
-      required: true,
+      required: true
     },
     genre: {
-      type: String,
+      type: String
     },
     stock: {
       type: Number,
-      default: 0,
+      default: 0
     },
     description: {
-      type: String,
+      type: String
     },
     imageUrl: {
-      type: String,
-    },
+      type: String
+    }
   },
   { timestamps: true }
 );
 
-module.exports = mongoose.model("Book", bookSchema);
+const Book = mongoose.model("Book", bookSchema);
+export default Book;

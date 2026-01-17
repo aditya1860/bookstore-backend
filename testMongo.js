@@ -1,7 +1,10 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 mongoose
-  .connect("PASTE_FULL_MONGO_URI_HERE")
+  .connect(process.env.MONGO_URI)
   .then(() => {
     console.log("MongoDB connected SUCCESSFULLY");
     process.exit(0);

@@ -1,17 +1,18 @@
-const express = require("express");
-const router = express.Router();
-const {
+import express from "express";
+import {
   getBooks,
   addBook,
-  deleteBook,
-} = require("../controllers/bookController");
-const { protect, adminOnly } = require("../middleware/authMiddleware");
+  deleteBook
+} from "../controllers/bookController.js";
+import { protect, adminOnly } from "../middleware/authMiddleware.js";
 
-// Public
+const router = express.Router();
+
+// ================= PUBLIC =================
 router.get("/", getBooks);
 
-// Admin only
+// ================= ADMIN ONLY =================
 router.post("/", protect, adminOnly, addBook);
 router.delete("/:id", protect, adminOnly, deleteBook);
 
-module.exports = router;
+export default router;
